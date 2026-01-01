@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="UTF-8">
+    <title>Say Hello</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/main.css') }}">
+</head>
+<body>
+    <img src="https://headphonesloud.com/wp-content/uploads/2022/08/Patrick-Bateman-headphones.jpg">
+    <br>
+    <form action="login" method="post">
+        <input type="submit" value="Refresh Playlists" name = "refresh playlists">
+        <br>
+        Song Name  ||  Occurances ||  Desired Count
+        <br>
+    </form>
+    {% for playlist_name, playlist_Id, tracks in value %}
+    <form action="updatePlaylist" method="post">
+        <details>
+            <summary>
+                <h3>{{ playlist_name }}
+                    <button type="submit" name="update" value="{{playlist_Id}}">Update</button>
+                </h3>
+            </summary>
+            <div>
+                <p>
+                    {% for track in tracks%}
+                    {{track[0]}}
+                    Current Count: {{track[1]}}
+                    <input type = "number" placeholder="{{track[1]}}" name = "{{track[0][1]}}" min = 0 max = 10>
+                    <br>
+                    {% endfor %}
+        </details>
+    </form>
+    {% endfor %}
+</body>
+</html>

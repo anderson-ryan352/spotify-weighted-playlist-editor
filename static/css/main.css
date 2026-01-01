@@ -1,0 +1,76 @@
+body {
+    text-align: center;
+    background-color: SlateGrey;
+}
+p {
+    color: rgb(0, 0, 0);
+    font-family: Shanti;
+    font-size: 1.2em;
+    display: inline-block;
+    margin:  20px;
+}
+img {
+    margin: 60px 0 30px 0;
+    width: 250px;
+}
+input {
+  width: 100px auto;
+  margin: 0 auto;
+  height: 50px;
+  border: none;
+  border-radius: 10px;
+  font-family: Shanti;
+  font-size: 1.3em;
+  text-align: center;
+  background-color: rgb(182, 218, 184);
+}
+button {
+    background-color: #66d370;
+}
+input:focus {
+    outline: none;
+    border: solid 5px #00ff15;
+}
+
+details > summary{
+    font-family: Shanti;
+    font-size: 1.3em;
+    width: 75%;
+    margin: 0% 15%;
+    margin-top: 10px;
+    text-align: left;
+    background-color: rgb(132, 178, 135);
+    cursor: pointer;
+    list-style-position: outside;
+    box-shadow: 3px 3px 4px black;
+    padding-left: 5px;
+}
+
+details > summary > *{
+    display: inline;
+    background-color: rgb(132, 178, 135);
+}
+
+details > div{
+    border: 2px solid rgb(0, 0, 0);
+    width: 75%;
+    text-align: left;
+    margin: 0% 15%;
+    padding: 0;
+    background-color: rgb(102, 134, 105);
+}
+
+summary:hover {
+    outline: solid 5px rgb(112, 216, 117);
+}
+
+#login {
+    background-color: rgb(23, 96, 49);
+    border:  none;
+    width:  200px;
+    color: white;
+}
+
+#login:hover {
+    background-color: rgb(112, 216, 117);
+}
