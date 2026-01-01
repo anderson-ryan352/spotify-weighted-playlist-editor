@@ -129,34 +129,42 @@ class SpotifyClient:
         header = {'Authorization' : 'Bearer ' + f"{self.access_token}"}
         url = f'https://api.spotify.com/v1/playlists/{playlist_id}/tracks'
 
+        # Fetch current state
         response = requests.get(url, headers=header)
         if response.status_code != 200:
             logger.error(f"Sync failed for {playlist_id}. Status: {response.status_code}")
             return
 
         songs_data = response.json()
+        
+        target_uri = song_uri.strip()
         cur_song_count = 0
         for item in songs_data.get('items', []):
-            if item['track']['uri'] == song_uri:
+            if item['track']['uri'].strip() == target_uri:
                 cur_song_count += 1
                 
+        logger.info(f"Track: {target_uri} | Current: {cur_song_count} | Target: {new_song_count}")
+
         if cur_song_count == new_song_count:
-            logger.info(f"No change needed for {song_uri}")
             return
         
         if cur_song_count < new_song_count:
             num_to_add = new_song_count - cur_song_count
-            logger.info(f"Adding {num_to_add} instances of {song_uri}")
-            data = {"uris": [song_uri] * num_to_add}
+            logger.info(f"Adding {num_to_add} instance(s) of {target_uri}")
+            data = {"uris": [target_uri] * num_to_add}
             res = requests.post(url, data=json.dumps(data), headers=header)
             logger.info(f"POST result: {res.status_code}")
         else:
-            logger.info(f"Reducing {song_uri}. Pattern: Delete all then re-add {new_song_count}")
-            # Delete all
-            data = {"uris": [song_uri]}
-            requests.delete(url, data=json.dumps(data), headers=header)
-            # Re-add target count
+            logger.info(f"Reducing {target_uri}. Executing Delete-then-Re-add.")
+            
+            # Spotify requires 'tracks' key with objects for DELETE
+            delete_data = {
+                "tracks": [{"uri": target_uri}]
+            }
+            del_res = requests.delete(url, data=json.dumps(delete_data), headers=header)
+            logger.info(f"DELETE result: {del_res.status_code}")
+
             if new_song_count > 0:
-                data = {"uris": [song_uri] * new_song_count}
-                res = requests.post(url, data=json.dumps(data), headers=header)
+                add_data = {"uris": [target_uri] * new_song_count}
+                res = requests.post(url, data=json.dumps(add_data), headers=header)
                 logger.info(f"RE-ADD result: {res.status_code}")

@@ -30,16 +30,18 @@ def updatePlaylist():
     # Convert form data to a dictionary
     data = request.form.to_dict()
     
-    # In your HTML, the first element usually identifies the playlist_id
+    # In HTML, the first element usually identifies the playlist_id
     # We iterate through and send the commands to the client engine
     playlist_id = data.get('update')
     logger.info(f"Web interface requested update for playlist: {playlist_id}")
 
     for trackURI, count in data.items():
-        if trackURI == 'update': # Skip the playlist ID itself
+        if trackURI == 'update':
             continue
-        if count:
-            # Tell the client engine to do the work
+        
+        # Ceck if count is NOT an empty string. 
+        # This allows "0" to pass through correctly.
+        if count != "":
             client.update_playlist(playlist_id, trackURI, int(count))
 
     # Redirect back to refresh the view
